@@ -1,230 +1,230 @@
-# Finum App - CFO Personnel Premium
+# Finum App - Premium Personal CFO
 
-Plateforme SaaS web premium de gestion financière personnelle.
+Premium web SaaS platform for personal financial management.
 
-## Sprint 0 - Fondations ✅
+## Sprint 0 - Foundations ✅
 
-### Stack Technique
+### Tech Stack
 - **Frontend**: Next.js 15 + TypeScript + TailwindCSS + shadcn/ui
 - **Backend**: Vercel Serverless + Neon PostgreSQL + Prisma ORM (v5)
-- **Auth**: NextAuth.js v5 (Google SSO uniquement)
-- **Fonts**: Inter (body) + JetBrains Mono (chiffres)
+- **Auth**: NextAuth.js v5 (Google SSO only)
+- **Fonts**: Inter (body) + JetBrains Mono (figures)
 
-### Structure du Projet
+### Project Structure
 
 ```
 finum-app/
 ├── prisma/
-│   └── schema.prisma          # Schema DB avec models User, Budget, Transaction, etc.
+│   └── schema.prisma          # DB schema with User, Budget, Transaction models, etc.
 ├── src/
 │   ├── app/
 │   │   ├── (auth)/
-│   │   │   └── login/         # Page de login Google SSO
-│   │   ├── (dashboard)/       # Groupe routes protégées
-│   │   │   ├── cockpit/       # Dashboard trésorerie
-│   │   │   ├── budget/        # Gestion budgets
-│   │   │   ├── transactions/  # Liste transactions
-│   │   │   ├── patterns/      # Détection récurrence
-│   │   │   ├── coach/         # Revue hebdo
-│   │   │   └── layout.tsx     # Layout avec nav + header
+│   │   │   └── login/         # Google SSO login page
+│   │   ├── (dashboard)/       # Protected routes group
+│   │   │   ├── cockpit/       # Cash dashboard
+│   │   │   ├── budget/        # Budget management
+│   │   │   ├── transactions/  # Transactions list
+│   │   │   ├── patterns/      # Recurrence detection
+│   │   │   ├── coach/         # Weekly review
+│   │   │   └── layout.tsx     # Layout with nav + header
 │   │   ├── api/
 │   │   │   └── auth/[...nextauth]/  # NextAuth routes
-│   │   └── layout.tsx         # Root layout avec fonts
+│   │   └── layout.tsx         # Root layout with fonts
 │   ├── components/
 │   │   ├── layout/
-│   │   │   ├── DashboardNav.tsx    # Navigation verticale
-│   │   │   └── DashboardHeader.tsx # Header avec user dropdown
+│   │   │   ├── DashboardNav.tsx    # Vertical navigation
+│   │   │   └── DashboardHeader.tsx # Header with user dropdown
 │   │   └── ui/                # shadcn/ui components
 │   ├── lib/
 │   │   ├── prisma.ts          # Prisma client singleton
 │   │   ├── auth.ts            # NextAuth config
-│   │   └── utils.ts           # Utils shadcn
-│   └── middleware.ts          # Protection des routes
-├── .env.local                 # Variables d'environnement (git-ignored)
-├── .env.example               # Template variables
+│   │   └── utils.ts           # shadcn utils
+│   └── middleware.ts          # Route protection
+├── .env.local                 # Environment variables (git-ignored)
+├── .env.example               # Variables template
 └── .nvmrc                     # Node v24.3.0
 ```
 
-## Configuration Requise
+## Requirements
 
 ### 1. Node.js
 
-Le projet utilise Node.js v24.3.0 (requis par Prisma 5.x).
+The project uses Node.js v24.3.0 (required by Prisma 5.x).
 
 ```bash
 nvm use
-# ou
+# or
 nvm use 24.3.0
 ```
 
-### 2. Variables d'Environnement
+### 2. Environment Variables
 
-Créer `.env.local` à partir de `.env.example`:
+Create `.env.local` from `.env.example`:
 
 ```bash
 cp .env.example .env.local
 ```
 
-**Variables à configurer:**
+**Variables to configure:**
 
 #### Database (Neon)
-1. Créer un compte sur [neon.tech](https://neon.tech)
-2. Créer un nouveau projet
-3. Copier la connection string dans `DATABASE_URL` et `DIRECT_URL`
+1. Create an account on [neon.tech](https://neon.tech)
+2. Create a new project
+3. Copy the connection string into `DATABASE_URL` and `DIRECT_URL`
 
 #### NextAuth
-1. Générer un secret: `openssl rand -base64 32`
-2. Coller dans `AUTH_SECRET`
+1. Generate a secret: `openssl rand -base64 32`
+2. Paste it into `AUTH_SECRET`
 
 #### Google OAuth
-1. Aller sur [Google Cloud Console](https://console.cloud.google.com)
-2. Créer un projet
-3. Activer Google+ API
-4. Créer credentials OAuth 2.0:
+1. Go to [Google Cloud Console](https://console.cloud.google.com)
+2. Create a project
+3. Enable the Google+ API
+4. Create OAuth 2.0 credentials:
    - Authorized redirect URIs:
      - `http://localhost:3000/api/auth/callback/google`
      - `https://your-domain.com/api/auth/callback/google`
-5. Copier Client ID et Client Secret dans `.env.local`
+5. Copy the Client ID and Client Secret into `.env.local`
 
-### 3. Base de Données
+### 3. Database
 
 ```bash
-# Générer le client Prisma
+# Generate the Prisma client
 npx prisma generate
 
-# Pousser le schema vers Neon (pour dev)
+# Push the schema to Neon (for dev)
 npx prisma db push
 
-# Ouvrir Prisma Studio pour visualiser les données
+# Open Prisma Studio to browse the data
 npx prisma studio
 ```
 
-## Développement
+## Development
 
 ```bash
-# Installer les dépendances
+# Install dependencies
 npm install
 
-# Lancer le serveur de dev
+# Start the dev server
 npm run dev
 ```
 
-Ouvrir [http://localhost:3000](http://localhost:3000)
+Open [http://localhost:3000](http://localhost:3000)
 
-## Palette de Couleurs Premium
+## Premium Color Palette
 
-- **finum-dark**: `#0A0E1A` - Arrière-plans dark mode
-- **finum-gray**: Échelle 50-900 - Textes et bordures
-- **finum-blue**: `#3B82F6` - Actions principales
-- **finum-green**: `#10B981` - Succès
+- **finum-dark**: `#0A0E1A` - Dark mode backgrounds
+- **finum-gray**: 50-900 scale - Text and borders
+- **finum-blue**: `#3B82F6` - Primary actions
+- **finum-green**: `#10B981` - Success
 - **finum-red**: `#EF4444` - Danger
 
-## Fonctionnalités Implémentées
+## Implemented Features
 
-### ✅ Sprint 0 (Fondations)
-- [x] Setup monorepo Next.js 15
-- [x] Configuration Prisma + Neon
+### ✅ Sprint 0 (Foundations)
+- [x] Next.js 15 monorepo setup
+- [x] Prisma + Neon configuration
 - [x] NextAuth v5 (Google SSO)
-- [x] Design system premium (fonts, couleurs)
-- [x] Structure de routes avec groupes
-- [x] Layout dashboard avec navigation
-- [x] Pages de base (vides)
+- [x] Premium design system (fonts, colors)
+- [x] Route structure with groups
+- [x] Dashboard layout with navigation
+- [x] Base pages (empty)
 
 ### ✅ Sprint 1 (Import & Dashboard)
-- [x] Import CSV budgets (drag & drop)
-- [x] Import CSV transactions (déduplication)
-- [x] Dashboard cockpit complet:
-  - [x] Run-rate quotidien
-  - [x] Projection fin de mois
-  - [x] Score santé financière (0-100)
-  - [x] Runway (mois restants)
-  - [x] Top catégories de dépenses
-  - [x] Budget vs Réel (tous buckets)
-  - [x] Graphique tendances 6 mois
-- [x] Conversion multi-devises (EUR, USD, GBP, CHF, CAD, JPY)
-- [x] Statistiques budgets et transactions
-- [x] Table transactions avec filtres
+- [x] CSV budget import (drag & drop)
+- [x] CSV transaction import (deduplication)
+- [x] Full cockpit dashboard:
+  - [x] Daily run-rate
+  - [x] End-of-month projection
+  - [x] Financial health score (0-100)
+  - [x] Runway (months remaining)
+  - [x] Top spending categories
+  - [x] Budget vs Actual (all buckets)
+  - [x] 6-month trends chart
+- [x] Multi-currency conversion (EUR, USD, GBP, CHF, CAD, JPY)
+- [x] Budget and transaction statistics
+- [x] Transactions table with filters
 
-### 🚧 Sprint 2 (En cours)
-- [ ] CRUD Buckets UI
-- [ ] Règles d'assignation automatique
-- [ ] Engine règles par priorité
-- [ ] Liste transactions non assignées
+### 🚧 Sprint 2 (In progress)
+- [ ] Buckets CRUD UI
+- [ ] Automatic assignment rules
+- [ ] Priority-based rules engine
+- [ ] Unassigned transactions list
 
-### 📋 Sprint 3+ (Planifiés)
-- [ ] Sauvegarder patterns récurrents
-- [ ] Revue hebdomadaire coach
-- [ ] Alertes budgétaires
-- [ ] Export PDF/CSV
-- [ ] IA/RAG pour conseils
+### 📋 Sprint 3+ (Planned)
+- [ ] Save recurring patterns
+- [ ] Weekly coach review
+- [ ] Budget alerts
+- [ ] PDF/CSV export
+- [ ] AI/RAG for advice
 
-## Tests Manuels Sprint 0
+## Sprint 0 Manual Tests
 
-1. **Démarrage**: `npm run dev` → app lance sur localhost:3000
-2. **Login**: Cliquer "Se connecter avec Google" → OAuth redirect
-3. **Auth**: Login Google → redirect vers /cockpit
-4. **Navigation**: Tester les 5 sections du menu
-5. **Logout**: User dropdown → Déconnexion
+1. **Startup**: `npm run dev` → app starts on localhost:3000
+2. **Login**: Click "Se connecter avec Google" (Sign in with Google) → OAuth redirect
+3. **Auth**: Google login → redirect to /cockpit
+4. **Navigation**: Test the 5 menu sections
+5. **Logout**: User dropdown → Déconnexion (Log out)
 
-## Déploiement
+## Deployment
 
-### Vercel (Recommandé)
+### Vercel (Recommended)
 
-1. Push le code sur GitHub
-2. Connecter le repo à Vercel
-3. Configurer les variables d'environnement:
+1. Push the code to GitHub
+2. Connect the repo to Vercel
+3. Configure the environment variables:
    - `DATABASE_URL`
    - `DIRECT_URL`
    - `AUTH_SECRET`
    - `AUTH_GOOGLE_ID`
    - `AUTH_GOOGLE_SECRET`
-   - `AUTH_URL` (URL de production)
-4. Déployer
+   - `AUTH_URL` (production URL)
+4. Deploy
 
-## Conventions de Code
+## Code Conventions
 
-- **Composants**: PascalCase (`DashboardNav.tsx`)
-- **Fichiers utilitaires**: camelCase (`prisma.ts`)
-- **Routes API**: kebab-case folders
-- **CSS**: Classes Tailwind uniquement
-- **Imports**: Alias `@/` pour `src/`
+- **Components**: PascalCase (`DashboardNav.tsx`)
+- **Utility files**: camelCase (`prisma.ts`)
+- **API routes**: kebab-case folders
+- **CSS**: Tailwind classes only
+- **Imports**: `@/` alias for `src/`
 
-## Principes de Design
+## Design Principles
 
-1. **Une fonction = un espace UX distinct**
-2. **Aucune IA dans les calculs** (uniquement conseil)
-3. **Décision humaine obligatoire**
-4. **Friction assumée** (pas de "magie")
-5. **Design premium** (dense + moderne)
+1. **One function = one distinct UX space**
+2. **No AI in calculations** (advice only)
+3. **Human decision required**
+4. **Intentional friction** (no "magic")
+5. **Premium design** (dense + modern)
 
 ## Support
 
-Pour les questions ou bugs, créer une issue sur GitHub.
+For questions or bugs, open an issue on GitHub.
 
 ---
 
-## 📊 Statistiques du Projet
+## 📊 Project Statistics
 
 - **Version**: Sprint 1 - Import & Dashboard
-- **Date**: 28 janvier 2026
+- **Date**: January 28, 2026
 - **Stack**: Next.js 15 + Prisma 5 + NextAuth v5 + Neon
-- **Fichiers**: 40+ composants et services
-- **LOC**: ~3300 lignes
+- **Files**: 40+ components and services
+- **LOC**: ~3,300 lines
 - **API Endpoints**: 5
 - **Pages**: 5
-- **Tests**: Manuels ✅
+- **Tests**: Manual ✅
 
 ---
 
 ## 📚 Documentation
 
-- **README.md** (ce fichier) - Vue d'ensemble
-- **SETUP_GUIDE.md** - Guide de configuration pas à pas
-- **QUICK_START.md** - Démarrage rapide 5 minutes
-- **COMMANDS.md** - Référence des commandes utiles
-- **SPRINT_0_COMPLETE.md** - Détails Sprint 0
-- **SPRINT_1_COMPLETE.md** - Détails Sprint 1
+- **README.md** (this file) - Overview
+- **SETUP_GUIDE.md** - Step-by-step setup guide
+- **QUICK_START.md** - 5-minute quick start
+- **COMMANDS.md** - Useful commands reference
+- **SPRINT_0_COMPLETE.md** - Sprint 0 details
+- **SPRINT_1_COMPLETE.md** - Sprint 1 details
 
 ---
 
-**Dernière mise à jour**: 28 janvier 2026 - Sprint 1 complété 🎉
+**Last updated**: January 28, 2026 - Sprint 1 completed 🎉

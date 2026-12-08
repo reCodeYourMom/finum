@@ -1,75 +1,75 @@
 # Sample Data - Finum
 
-Ce dossier contient des fichiers CSV d'exemple pour tester rapidement les fonctionnalités d'import.
+This folder contains sample CSV files so you can quickly test the import features.
 
-## Fichiers Disponibles
+## Available Files
 
 ### 1. example-budgets.csv
 
-**Contenu**: 10 budgets (8 mensuels + 2 objectifs)
+**Contents**: 10 budgets (8 monthly + 2 goals)
 
-**Total alloué**: 2 800 € mensuel + 5 000 € objectifs
+**Total allocated**: €2,800 monthly + €5,000 goals
 
-**Catégories**:
-- Alimentation: 500 €
-- Loyer: 1 200 €
-- Transport: 150 €
-- Loisirs: 200 €
-- Épargne: 300 €
-- Santé: 100 €
-- Shopping: 150 €
-- Restaurants: 200 €
-- Vacances: 2 000 € (objectif)
-- Réserve Urgence: 3 000 € (objectif)
+**Categories**:
+- Alimentation: €500
+- Loyer: €1,200
+- Transport: €150
+- Loisirs: €200
+- Épargne: €300
+- Santé: €100
+- Shopping: €150
+- Restaurants: €200
+- Vacances: €2,000 (goal)
+- Réserve Urgence: €3,000 (goal)
 
 ### 2. example-transactions.csv
 
-**Contenu**: 19 transactions de janvier 2026
+**Contents**: 19 transactions from January 2026
 
-**Total dépensé**: ~2 200 €
+**Total spent**: ~€2,200
 
-**Transactions récurrentes**:
-- Carrefour (5x) - Courses alimentaires
-- Loyer, Netflix, Spotify - Abonnements mensuels
+**Recurring transactions**:
+- Carrefour (5x) - Grocery shopping
+- Rent, Netflix, Spotify - Monthly subscriptions
 
-**Catégories représentées**:
+**Categories represented**:
 - Alimentation, Transport, Loisirs, Logement, Restaurants, Santé, Shopping
 
 ### 3. example-transactions-multi-currency.csv
 
-**Contenu**: 9 transactions en devises étrangères
+**Contents**: 9 transactions in foreign currencies
 
-**Devises**: USD, GBP, CHF, CAD, JPY
+**Currencies**: USD, GBP, CHF, CAD, JPY
 
-**Utilité**: Tester la conversion automatique vers EUR
+**Purpose**: Test automatic conversion to EUR
 
-## Comment Utiliser
+## How to Use
 
-### Méthode 1: Via l'Interface Web
+### Method 1: Via the Web Interface
 
-1. **Importer les budgets**
+1. **Import the budgets**
    ```
    http://localhost:3000/budget
-   → Cliquer "Importer CSV"
-   → Sélectionner "example-budgets.csv"
-   → Importer
+   → Click "Importer CSV" (Import CSV)
+   → Select "example-budgets.csv"
+   → Import
    ```
 
-2. **Importer les transactions**
+2. **Import the transactions**
    ```
    http://localhost:3000/transactions
-   → Cliquer "Importer CSV"
-   → Sélectionner "example-transactions.csv"
-   → Importer
+   → Click "Importer CSV" (Import CSV)
+   → Select "example-transactions.csv"
+   → Import
    ```
 
-3. **Voir le dashboard**
+3. **View the dashboard**
    ```
    http://localhost:3000/cockpit
-   → Toutes les métriques s'affichent automatiquement
+   → All metrics display automatically
    ```
 
-### Méthode 2: Via API (curl)
+### Method 2: Via API (curl)
 
 ```bash
 # Import budgets
@@ -83,123 +83,123 @@ curl -X POST http://localhost:3000/api/transactions/import \
   -F "file=@sample-data/example-transactions.csv"
 ```
 
-**Note**: Remplacer `YOUR_TOKEN` par votre session token (voir DevTools → Application → Cookies)
+**Note**: Replace `YOUR_TOKEN` with your session token (see DevTools → Application → Cookies)
 
-## Test de Déduplication
+## Deduplication Test
 
-Pour tester la déduplication:
+To test deduplication:
 
-1. Importer `example-transactions.csv` une première fois
-2. Réimporter le même fichier
-3. Vérifier le message: "0 transaction(s) créée(s), 19 doublons ignorés"
+1. Import `example-transactions.csv` once
+2. Re-import the same file
+3. Check the message: "0 transaction(s) créée(s), 19 doublons ignorés" (0 transaction(s) created, 19 duplicates skipped)
 
-## Test de Conversion Devises
+## Currency Conversion Test
 
-1. Importer `example-transactions.csv` (EUR)
-2. Importer `example-transactions-multi-currency.csv` (multi-devises)
-3. Aller sur `/cockpit`
-4. Vérifier que toutes les stats sont en EUR (conversion automatique)
-5. Aller sur `/transactions`
-6. Voir les montants originaux avec leur devise dans la table
+1. Import `example-transactions.csv` (EUR)
+2. Import `example-transactions-multi-currency.csv` (multi-currency)
+3. Go to `/cockpit`
+4. Check that all stats are in EUR (automatic conversion)
+5. Go to `/transactions`
+6. See the original amounts with their currency in the table
 
-## Métriques Attendues (après import complet)
+## Expected Metrics (after full import)
 
-Après avoir importé `example-budgets.csv` + `example-transactions.csv`:
+After importing `example-budgets.csv` + `example-transactions.csv`:
 
 ### Budget
 - Total Budgets: 10
-- Total Alloué: 7 800 €
-- Total Dépensé: ~2 200 €
+- Total Allocated: €7,800
+- Total Spent: ~€2,200
 
 ### Cockpit
-- Run-rate quotidien: ~79 €/jour (2200 ÷ 28)
-- Projection EOM: ~2 450 €
-- Budget mensuel: 2 800 €
-- % utilisé: ~79%
-- Top catégorie: Logement (1 200 €)
+- Daily run-rate: ~€79/day (2200 ÷ 28)
+- EOM projection: ~€2,450
+- Monthly budget: €2,800
+- % used: ~79%
+- Top category: Logement (€1,200)
 
 ### Transactions
 - Total: 19 transactions
-- Montant total: ~2 200 €
-- Montant moyen: ~116 €
-- Plus grande: 1 200 € (Loyer)
+- Total amount: ~€2,200
+- Average amount: ~€116
+- Largest: €1,200 (rent)
 
-## Créer Vos Propres CSV
+## Create Your Own CSVs
 
-### Format Budget
+### Budget Format
 
 ```csv
 name,amount,currency,period,category
 Mon Budget,500,EUR,monthly,Ma Catégorie
 ```
 
-**Colonnes**:
-- `name` (requis): Nom du budget
-- `amount` (requis): Montant numérique
-- `currency` (optionnel, défaut EUR): EUR, USD, GBP, CHF, CAD, JPY
-- `period` (optionnel, défaut monthly): monthly, annual, goal
-- `category` (optionnel): Texte libre
+**Columns**:
+- `name` (required): Budget name
+- `amount` (required): Numeric amount
+- `currency` (optional, default EUR): EUR, USD, GBP, CHF, CAD, JPY
+- `period` (optional, default monthly): monthly, annual, goal
+- `category` (optional): Free text
 
-### Format Transaction
+### Transaction Format
 
 ```csv
 date,amount,merchant,currency,description,category
 2026-01-15,45.50,Carrefour,EUR,Courses,Alimentation
 ```
 
-**Colonnes**:
-- `date` (requis): YYYY-MM-DD, DD/MM/YYYY, ou DD-MM-YYYY
-- `amount` (requis): Montant numérique (toujours positif)
-- `merchant` (requis): Nom du marchand
-- `currency` (optionnel, défaut EUR): Devise
-- `description` (optionnel): Description
-- `category` (optionnel): Catégorie
+**Columns**:
+- `date` (required): YYYY-MM-DD, DD/MM/YYYY, or DD-MM-YYYY
+- `amount` (required): Numeric amount (always positive)
+- `merchant` (required): Merchant name
+- `currency` (optional, default EUR): Currency
+- `description` (optional): Description
+- `category` (optional): Category
 
 **Notes**:
-- Les montants sont toujours positifs (dépenses uniquement)
-- La détection de doublons utilise: date + amount + merchant
-- La normalisation marchands aide à détecter les patterns (ex: "Carrefour Paris 15" → "carrefour")
+- Amounts are always positive (expenses only)
+- Duplicate detection uses: date + amount + merchant
+- Merchant normalization helps detect patterns (e.g. "Carrefour Paris 15" → "carrefour")
 
-## Formats de Date Acceptés
+## Accepted Date Formats
 
 ```csv
-2026-01-15      # ISO (recommandé)
-15/01/2026      # Format français
-15-01-2026      # Format français alt
+2026-01-15      # ISO (recommended)
+15/01/2026      # French format
+15-01-2026      # Alternative French format
 ```
 
-## Nettoyage Montants
+## Amount Cleanup
 
-Ces formats sont acceptés et nettoyés automatiquement:
+These formats are accepted and cleaned up automatically:
 
 ```csv
 45.50           # Standard
-45,50           # Virgule décimale (FR)
-1 234,56        # Avec espaces
-1.234,56        # Avec points séparateurs
-€45.50          # Avec symbole devise
--45.50          # Négatif (converti en positif)
+45,50           # Decimal comma (FR)
+1 234,56        # With spaces
+1.234,56        # With dot separators
+€45.50          # With currency symbol
+-45.50          # Negative (converted to positive)
 ```
 
 ## Troubleshooting
 
 ### "Invalid date format"
-- Vérifier le format de date (YYYY-MM-DD recommandé)
-- Pas de dates futures acceptées
+- Check the date format (YYYY-MM-DD recommended)
+- Future dates are not accepted
 
 ### "Invalid amount"
-- Vérifier que la colonne amount contient un nombre
-- Pas de texte dans amount
+- Check that the amount column contains a number
+- No text in amount
 
 ### "Merchant is required"
-- Chaque ligne doit avoir un merchant
-- Pas de lignes vides
+- Every row must have a merchant
+- No empty rows
 
-### Erreurs de parsing
-- Ouvrir le CSV dans un éditeur texte
-- Vérifier l'encodage (UTF-8 recommandé)
-- Vérifier les virgules dans les champs (utiliser guillemets si nécessaire)
+### Parsing errors
+- Open the CSV in a text editor
+- Check the encoding (UTF-8 recommended)
+- Check for commas inside fields (use quotes if needed)
 
 ---
 
-**Prêt pour les tests!** 🚀
+**Ready for testing!** 🚀
